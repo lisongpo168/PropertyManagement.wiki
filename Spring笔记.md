@@ -2,3 +2,5 @@ Spring的IoC容器主要有两种，即BeanFactory和ApplicationContext。
 
 BeanPostProcessor的概念容易与BeanFactoryPostProcessor的概念混淆。但只要记住Bean-
 PostProcessor是存在于对象实例化阶段，而BeanFactoryPostProcessor则是存在于容器启动阶段， 这两个概念就比较容易区分了。
+
+自动注入bean：@Component/@Service/@Named("beanId")
