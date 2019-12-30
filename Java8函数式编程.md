@@ -59,3 +59,10 @@ Predicate<String> p = o -> o.equals("test");
      * or: 针对同一输入值，多个Predicate只要有一个返回True则返回True，否则返回False
      */
     Assert.assertTrue(p.or(g).test("ta"));
+
+通过Stream以及Optional两个类，可以进一步利用函数式接口来简化代码。
+
+@FunctionalInterface//函数式接口
+ interface IFunction<R>{//P描述参数，R描述返回值
+     public R create(String s,int a);
+ }
