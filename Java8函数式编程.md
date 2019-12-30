@@ -40,3 +40,22 @@ Function也是一个函数式编程接口；它代表的含义是“函数”，
 3. Predicate
 
 Predicate为函数式接口，predicate的中文意思是“断定”，即判断的意思，判断某个东西是否满足某种条件； 因此它包含test方法，根据输入值来做逻辑判断，其结果为True或者False.
+
+Predicate<String> p = o -> o.equals("test");
+    Predicate<String> g = o -> o.startsWith("t");
+
+    /**
+     * negate: 用于对原来的Predicate做取反处理；
+     * 如当调用p.test("test")为True时，调用p.negate().test("test")就会是False；
+     */
+    Assert.assertFalse(p.negate().test("test"));
+
+    /**
+     * and: 针对同一输入值，多个Predicate均返回True时返回True，否则返回False；
+     */
+    Assert.assertTrue(p.and(g).test("test"));
+
+    /**
+     * or: 针对同一输入值，多个Predicate只要有一个返回True则返回True，否则返回False
+     */
+    Assert.assertTrue(p.or(g).test("ta"));
