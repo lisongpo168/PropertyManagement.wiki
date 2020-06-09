@@ -27,3 +27,5 @@ SpringCloud生态
 
 服务网格：Server Mesh。Istio
 
+Spring bean线程安全吗？ 不一定，bean跟spring容器无关，跟自己写的代码有关系；spring只是容器而已。
+
